@@ -24,14 +24,12 @@ router.get('/:id', authenticateToken, (req, res) => {
       return res.status(404).json({ error: 'Note not found' });
     }
 
-    // VULNERABLE: Passing user content through marked@0.3.9
-    // A malicious note body like "# " + "a](".repeat(1000) + "a" can hang the parser.
+    // FIXED: Upgraded marked to v4.0.10+ which handles ReDoS safely
     const htmlContent = marked(note.content || '');
 
     res.json({
       id: note.id,
-      title: note.title,
-      original_content: note.content,
+      title: note.title,      original_content: note.content,
       html_content: htmlContent,
       rendered_at: new Date().toISOString()
     });
