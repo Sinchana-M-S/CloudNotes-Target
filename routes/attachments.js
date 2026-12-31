@@ -30,13 +30,12 @@ router.post('/upload', authenticateToken, (req, res) => {
         return res.status(500).json({ error: 'Upload failed' });
       }
 
-      // Uses vulnerable moment to format the upload timestamp
+      // Uses patched moment to format the upload timestamp
       const uploadTime = moment().format('YYYY-MM-DD HH:mm:ss');
 
       res.json({
         message: 'File uploaded',
-        filename: file.name,
-        size: file.size,
+        filename: file.name,        size: file.size,
         uploaded_at: uploadTime
       });
     });
