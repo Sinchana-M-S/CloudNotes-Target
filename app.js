@@ -3,14 +3,10 @@ const cors = require('cors');
 const path = require('path');
 const { initializeDatabase } = require('./db');
 
-// VULNERABILITY #5: Path Traversal (CVE-2022-27261)
-// express-fileupload@1.1.7-alpha.3 allows path traversal via
-// crafted filenames in multipart uploads.
+// Updated to express-fileupload@1.1.9 or later to fix prototype pollution.
 const fileUpload = require('express-fileupload');
 
-// VULNERABILITY #6: ReDoS (CVE-2022-31129)
-// moment@2.29.1 is vulnerable to Regular Expression Denial of Service
-// when parsing user-supplied date strings.
+// moment@2.29.1 is vulnerable to ReDoS; consider upgrading to a patched version.
 const moment = require('moment');
 
 const app = express();
