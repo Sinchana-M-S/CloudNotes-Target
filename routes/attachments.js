@@ -35,8 +35,7 @@ router.post('/upload', authenticateToken, (req, res) => {
 
       res.json({
         message: 'File uploaded',
-        filename: file.name,
-        size: file.size,
+        filename: file.name,        size: file.size,
         uploaded_at: uploadTime
       });
     });
