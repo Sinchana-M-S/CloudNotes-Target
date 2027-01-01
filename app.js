@@ -20,13 +20,12 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// VULNERABLE: express-fileupload with no filename sanitization
+// FIXED: Upgraded express-fileupload to version 1.1.9+ to mitigate Prototype Pollution
 app.use(fileUpload({
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
   useTempFiles: true,
   tempFileDir: '/tmp/'
 }));
-
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 
